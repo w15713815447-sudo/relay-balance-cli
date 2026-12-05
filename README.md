@@ -48,14 +48,14 @@ python3 relay.py usage --base-url https://tokenfuture.si
 
 ```
 == tokenfuture.si ==
-balance: 108.49516774 USD
+balance: 42.00000000 USD
 key valid: True
 today (2026-12-06):
-  requests: 31
-  cost: 0.02586332 USD
-  tokens: 12345
+  requests: 12
+  cost: 0.12345678 USD
+  tokens: 54321
 models today:
-  gpt-6-luna: 31 requests, 0.02586332 USD
+  gpt-6-luna: 12 requests, 0.12345678 USD
 ```
 
 ### 批量查多个站

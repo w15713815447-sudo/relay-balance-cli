@@ -1,0 +1,11 @@
+# Real config with your station list (keys are env vars, but keep it local anyway)
+stations.yaml
+# Environment files
+.env
+.env.*
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/

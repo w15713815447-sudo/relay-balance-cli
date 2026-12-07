@@ -1,5 +1,7 @@
 # relay-balance-cli
 
+[![tests](https://github.com/w15713815447-sudo/relay-balance-cli/actions/workflows/test.yml/badge.svg)](https://github.com/w15713815447-sudo/relay-balance-cli/actions/workflows/test.yml)
+
 查中转站余额和用量的小工具 —— 一个文件、零第三方依赖。
 
 很多 LLM 中转站（TokenFuture、星驰 API 等基于 sub2api 的站点）都是
@@ -82,6 +84,16 @@ python3 relay.py models --base-url https://tokenfuture.si
 ```bash
 python3 relay.py usage --config stations.yaml --json
 ```
+
+## 测试
+
+纯标准库测试，不需要装依赖，本地跑：
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+每次 push 和 PR 都会在 GitHub Actions 上自动跑（Python 3.9 / 3.11 / 3.12）。
 
 ## 已验证的站点
 

@@ -1,43 +1,43 @@
 #!/usr/bin/env python3
 """relay.py -- check balance and usage of OpenAI-compatible LLM relay stations.
 
-Many relay stations (TokenFuture, Xingchi API, and other sub2api-based
-stations) expose their quota through the OpenAI-compatible endpoint
-``GET /v1/usage``. This tool calls that endpoint with your API key and
-prints the shared wallet balance plus today's usage. ``models`` calls
-``GET /v1/models`` to list the models your key can use.
+Many relay stations (sub2api-based) expose their quota through the
+OpenAI-compatible endpoint ``GET /v1/usage``. This tool calls that
+endpoint with your API key and prints the shared wallet balance plus
+today's usage. ``models`` calls ``GET /v1/models`` to list the models
+your key can use.
 
 Standard library only -- no third-party dependencies. Python 3.8+.
 
 Usage:
     # Single station, key on the command line
-    python relay.py usage --base-url https://tokenfuture.si --key sk-xxxx
-    python relay.py models --base-url https://tokenfuture.si --key sk-xxxx
+    python relay.py usage --base-url https://relay.example.com --key sk-xxxx
+    python relay.py models --base-url https://relay.example.com --key sk-xxxx
 
     # Key from an environment variable (preferred -- keeps keys out of
     # your shell history)
     export RELAY_API_KEY=sk-xxxx
-    python relay.py usage --base-url https://tokenfuture.si
+    python relay.py usage --base-url https://relay.example.com
 
     # Batch mode: check every station in a config file
     python relay.py usage --config stations.yaml
     python relay.py usage --config stations.yaml --json
 
     # Machine-readable output
-    python relay.py usage --base-url https://tokenfuture.si --json
+    python relay.py usage --base-url https://relay.example.com --json
 
 Config file format (stations.yaml) -- keys are NEVER written in the file,
 only the name of the environment variable that holds each key:
 
     stations:
-      - name: tokenfuture-gpt
-        base_url: https://tokenfuture.si
-        key_env: TOKENFUTURE_GPT_KEY
-      - name: xingchi-sol
-        base_url: https://api.xingchiapi.com
-        key_env: XINGCHI_SOL_KEY
+      - name: relay-gpt
+        base_url: https://relay.example.com
+        key_env: RELAY_GPT_KEY
+      - name: relay-sol
+        base_url: https://relay2.example.com
+        key_env: RELAY_SOL_KEY
 
-Then run: ``export TOKENFUTURE_GPT_KEY=sk-... XINGCHI_SOL_KEY=sk-...``
+Then run: ``export RELAY_GPT_KEY=sk-... RELAY_SOL_KEY=sk-...``
 """
 
 import argparse
@@ -212,9 +212,9 @@ def print_models(name, model_ids, as_json):
 # Only the documented shape is supported:
 #
 #   stations:
-#     - name: tokenfuture-gpt
-#       base_url: https://tokenfuture.si
-#       key_env: TOKENFUTURE_GPT_KEY
+#     - name: relay-gpt
+#       base_url: https://relay.example.com
+#       key_env: RELAY_GPT_KEY
 #
 # Values are plain scalars (no quotes handling beyond stripping matching
 # single/double quotes, no nested maps, no anchors). Anything else raises
@@ -319,7 +319,7 @@ def main(argv=None):
     ):
         cmd = sub.add_parser(name, help=help_text)
         cmd.add_argument("--base-url", help="station base URL, "
-                         "e.g. https://tokenfuture.si")
+                         "e.g. https://relay.example.com")
         cmd.add_argument("--key", help="API key (or set RELAY_API_KEY)")
         cmd.add_argument("--config", help="stations.yaml for batch checks")
         cmd.add_argument("--json", action="store_true",

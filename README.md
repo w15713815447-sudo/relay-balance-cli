@@ -4,7 +4,7 @@
 
 查中转站余额和用量的小工具 —— 一个文件、零第三方依赖。
 
-很多 LLM 中转站（TokenFuture、星驰 API 等基于 sub2api 的站点）都是
+很多 LLM 中转站（基于 sub2api 的站点）都是
 OpenAI 兼容接口，余额和用量藏在 `GET /v1/usage` 里。这个工具就是帮你
 把余额、今日请求数、今日花费、今日 token 数一次性查出来，也可以列出
 你的密钥能用的模型。
@@ -39,17 +39,17 @@ export RELAY_API_KEY=sk-你的密钥
 
 ```bash
 # 密钥放命令行（会留在 shell 历史里，不推荐）
-python3 relay.py usage --base-url https://tokenfuture.si --key sk-xxxx
+python3 relay.py usage --base-url https://relay.example.com --key sk-xxxx
 
 # 密钥放环境变量（推荐）
 export RELAY_API_KEY=sk-xxxx
-python3 relay.py usage --base-url https://tokenfuture.si
+python3 relay.py usage --base-url https://relay.example.com
 ```
 
 输出示例：
 
 ```
-== tokenfuture.si ==
+== relay.example.com ==
 balance: 42.00000000 USD
 key valid: True
 today (2026-12-06):
@@ -64,8 +64,8 @@ models today:
 
 ```bash
 cp stations.yaml.example stations.yaml   # 按注释改成你自己的站
-export TOKENFUTURE_GPT_KEY=sk-xxxx
-export XINGCHI_SOL_KEY=sk-xxxx
+export RELAY_GPT_KEY=sk-xxxx
+export RELAY_SOL_KEY=sk-xxxx
 python3 relay.py usage --config stations.yaml
 ```
 
@@ -76,7 +76,7 @@ python3 relay.py usage --config stations.yaml
 ### 列出可用模型
 
 ```bash
-python3 relay.py models --base-url https://tokenfuture.si
+python3 relay.py models --base-url https://relay.example.com
 ```
 
 ### JSON 输出（方便接脚本 / 定时任务）
@@ -93,16 +93,9 @@ python3 relay.py usage --config stations.yaml --json
 python3 -m unittest discover -s tests -v
 ```
 
-每次 push 和 PR 都会在 GitHub Actions 上自动跑（Python 3.9 / 3.11 / 3.12）。
+每次 push 和 PR 都会在 GitHub Actions 上自动跑（Python 3.11 / 3.12）。
 
-## 已验证的站点
-
-| 站点 | base_url |
-| --- | --- |
-| TokenFuture | `https://tokenfuture.si` |
-| 星驰 API | `https://api.xingchiapi.com` |
-
-其他 OpenAI 兼容的中转站只要提供 `/v1/usage` 和 `/v1/models`，
+只要是 OpenAI 兼容的中转站，提供 `/v1/usage` 和 `/v1/models`，
 把 `base_url` 换掉就能用。
 
 ## 常见问题
@@ -122,14 +115,13 @@ MIT License — 详见 [LICENSE](LICENSE)。
 ## English
 
 **relay-balance-cli** — check the balance and usage of OpenAI-compatible
-LLM relay stations (TokenFuture, Xingchi API, and other sub2api-based
-stations) via `GET /v1/usage`. Single Python file, standard library only,
+LLM relay stations (sub2api-based stations) via `GET /v1/usage`. Single Python file, standard library only,
 no third-party dependencies.
 
 ```bash
 export RELAY_API_KEY=sk-xxxx
-python3 relay.py usage --base-url https://tokenfuture.si
-python3 relay.py models --base-url https://tokenfuture.si
+python3 relay.py usage --base-url https://relay.example.com
+python3 relay.py models --base-url https://relay.example.com
 python3 relay.py usage --config stations.yaml --json
 ```
 

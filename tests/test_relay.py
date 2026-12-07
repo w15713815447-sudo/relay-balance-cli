@@ -168,21 +168,21 @@ class TestYaml(unittest.TestCase):
             "# comment line\n"
             "stations:\n"
             "  - name: tf-gpt\n"
-            "    base_url: https://tokenfuture.si\n"
+            "    base_url: https://relay.example.com\n"
             "    key_env: TF_KEY\n"
-            "  - name: 'xc-sol'\n"
-            "    base_url: https://api.xingchiapi.com\n"
+            "  - name: 'relay-sol'\n"
+            "    base_url: https://relay2.example.com\n"
             "    key_env: XC_KEY\n")
         stations = relay.parse_stations_yaml(path)
         self.assertEqual(len(stations), 2)
         self.assertEqual(stations[0]["name"], "tf-gpt")
-        self.assertEqual(stations[1]["name"], "xc-sol")
+        self.assertEqual(stations[1]["name"], "relay-sol")
 
     def test_missing_field(self):
         path = self._write(
             "stations:\n"
             "  - name: tf-gpt\n"
-            "    base_url: https://tokenfuture.si\n")
+            "    base_url: https://relay.example.com\n")
         with self.assertRaises(RelayError):
             relay.parse_stations_yaml(path)
 

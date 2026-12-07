@@ -4,16 +4,16 @@
 # the environment variable that holds each key, then export the keys in
 # your shell (or a .env file that stays out of git):
 #
-#   export TOKENFUTURE_GPT_KEY=sk-xxxx
-#   export XINGCHI_SOL_KEY=sk-xxxx
+#   export RELAY_GPT_KEY=sk-xxxx
+#   export RELAY_SOL_KEY=sk-xxxx
 #
 # Then run:  python relay.py usage --config stations.yaml
 
 stations:
-  - name: tokenfuture-gpt
-    base_url: https://tokenfuture.si
-    key_env: TOKENFUTURE_GPT_KEY
+  - name: relay-gpt
+    base_url: https://relay.example.com
+    key_env: RELAY_GPT_KEY
 
-  - name: xingchi-sol
-    base_url: https://api.xingchiapi.com
-    key_env: XINGCHI_SOL_KEY
+  - name: relay-sol
+    base_url: https://relay2.example.com
+    key_env: RELAY_SOL_KEY
